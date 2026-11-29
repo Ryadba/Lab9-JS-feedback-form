@@ -4,6 +4,7 @@
 // PostgreSQL client-server at Azure
 
 const { Sequelize } = require('sequelize')
+const config = require('./config.js') // import the database configuration
 
 // Define how to connect to the database
 // What type of database?
@@ -12,10 +13,13 @@ const { Sequelize } = require('sequelize')
 // sqlite _ no authentication
 // postgres _ yes, needs authentication.
 
-const configuration = {
-'storage': 'feedback.sqlite', // where is DataBase? "stored in a file called feedback.sqlite"
-'dialect': 'sqlite' // what kind of Database?
-}
+// const configuration = {
+// 'storage': 'feedback.sqlite', // where is DataBase? "stored in a file called feedback.sqlite"
+// 'dialect': 'sqlite' // what kind of Database?
+// }
+
+const environment = process.env.NODE_ENV || 'development' // get the environment from the environment variable Or default to (development)
+const configuration = config[environment] // get the correct configuration for the environment
 
 const sequelizeDatabase = new Sequelize(configuration)
 

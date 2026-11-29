@@ -1,9 +1,9 @@
-require('dotenv').config() // Read API keys and other configuration values from the .env file
+// require('dotenv').config() // Read API keys and other configuration values from the .env file
 
 let { GoogleGenAI, Type, Environment } = require('@google/genai') 
 const departments = require('./departments.json')
 
-const genAI = new GoogleGenAI({apiKey: process.env.GEMINI_API_KEY}) // Create a Gemini client using environment variables
+const genAI = new GoogleGenAI({}) // Create a Gemini client using environment variables
 
 module.exports = (feedbackComments) => {
     
