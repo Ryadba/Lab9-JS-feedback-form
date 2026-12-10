@@ -16,5 +16,9 @@ module.exports = {
 
             }
         }
+    },
+    'test': {
+        'storage': 'test_feedback.sqlite',
+        'dialect': 'sqlite'
     }
 }

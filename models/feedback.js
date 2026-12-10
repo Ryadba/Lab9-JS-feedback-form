@@ -25,7 +25,10 @@ function createFeedbackTable(sequelizeDatabase) {
             },
             comments: {
                 type : DataTypes.STRING,
-                allowNull: false //comments are required 
+                allowNull: false, 
+                validate: {
+                    notEmpty: true // comments cannot be empty string
+                }
             },
             isCurrentStudent:{
                 type : DataTypes.BOOLEAN,

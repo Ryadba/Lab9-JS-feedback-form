@@ -98,7 +98,7 @@ router.post('/submit-feedback', async function (req, res, next) {
             // will be shown in error template.
 
             res.locals.message =
-                'Error saving feedback. Please try again later.'
+                'Error saving feedback to the database. Please try again later.' // user-friendly message  (time 24.00)
 
             next(error)
 
