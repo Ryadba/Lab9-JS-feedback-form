@@ -92,35 +92,34 @@ describe('Home Page Request', () => {
             expect(feedbacksInDatabase).toBe(0)  // nothing saved to the database
 
         })
+    })
+    describe('admin page', () => {
 
-        describe('admin page', () => {
+        beforeEach(async () => {  // Clear database 
+            await Feedback.destroy({ truncate: true })
+        })
 
-            beforeEach(async () => {  // Clear database 
-                await Feedback.destroy({ truncate: true })
+        it('should display all feedback', async () => {
+            // Create two example feedbacks
+            // The way departments are displayed is messy so we should revise this, and then complete this test. 
+            const exampleA = { name: 'A Student', email: 'a@college.com', comments: 'how do I make an appointment', isCurrentStudent: 'yes' }
+            const exampleB = { name: 'B Student', email: 'b@college.com', comments: 'elevators are slow', isCurrentStudent: 'no' }
+            Feedback.create(exampleA)
+            Feedback.create(exampleB)
+
+            const response = await request(app).get('/admin')
+
+            Object.values(exampleA).forEach(value => {
+                expect(response.text).toContain(value)
             })
 
-            it('should display all feedback', async () => {
-                // Create two example feedbacks
-                // The way departments are displayed is messy so we should revise this, and then complete this test. 
-                const exampleA = { name: 'A Student', email: 'a@college.com', comments: 'how do I make an appointment', isCurrentStudent: 'yes' }
-                const exampleB = { name: 'B Student', email: 'b@college.com', comments: 'elevators are slow', isCurrentStudent: 'no' }
-                Feedback.create(exampleA)
-                Feedback.create(exampleB)
-
-                const response = await request(app).get('/admin')
-
-                Object.values(exampleA).forEach(value => {
-                    expect(response.text).toContain(value)
-                })
-
-                Object.values(exampleA).forEach(value => {
-                    expect(response.text).toContain(value)
-                })
-
-                expect(response.text).toContain('A Student')
-                expect(response.text).toContain('B Student')
+            Object.values(exampleA).forEach(value => {
+                expect(response.text).toContain(value)
             })
 
+            expect(response.text).toContain('A Student')
+            expect(response.text).toContain('B Student')
         })
 
     })
+})
