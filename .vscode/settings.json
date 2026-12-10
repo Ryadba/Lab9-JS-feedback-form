@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/3e9f6d37-6c06-4a06-b44c-e85a21945379/resourceGroups/appsvc_linux_eastus2/providers/Microsoft.Web/sites/student-feedback-8081",
+    "appService.deploySubpath": "."
+}
